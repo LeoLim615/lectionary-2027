@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027年教会年历读经表（和合本修订版2010）</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Serif for liturgical elegance, Sans for crisp reading -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FAF8F5',
+            parchment: '#F3EFE9',
+            ink: '#2C313A',
+            muted: '#646B76',
+            liturgicalGold: '#C59B27',
+            liturgicalGoldBg: '#FDF9EC',
+            liturgicalPurple: '#6B3F7A',
+            liturgicalPurpleBg: '#F6F1F8',
+            liturgicalRed: '#9E2A2B',
+            liturgicalRedBg: '#FAF0F0',
+            liturgicalGreen: '#2F6B4F',
+            liturgicalGreenBg: '#EFF6F2',
+          },
+          fontFamily: {
+            serif: ['"Noto Serif SC"', 'Georgia', 'serif'],
+            sans: ['"Inter"', '"Noto Sans SC"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #2C313A;
+      font-family: "Inter", "Noto Sans SC", system-ui, sans-serif;
+    }
+    .font-serif-title {
+      font-family: "Noto Serif SC", Georgia, serif;
+    }
+    /* Custom scrollbar for horizontal filter bars on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Subtle card hover elevation */
+    .lectionary-card {
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .lectionary-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px -8px rgba(44, 49, 58, 0.08);
+    }
+    /* Pulse highlight ring for upcoming Sunday */
+    @keyframes gentlePulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(197, 155, 39, 0.35); }
+      50% { box-shadow: 0 0 0 8px rgba(197, 155, 39, 0); }
+    }
+    .upcoming-ring {
+      animation: gentlePulse 3s infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-amber-100 selection:text-amber-900">
+
+  <!-- Header Section -->
+  <header class="border-b border-[#E7E2D8] bg-[#FAF8F5]/95 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 sm:py-5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <!-- Title & Subtitle -->
+        <div>
+          <div class="flex items-center gap-2.5">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#EFE9DD] text-[#9A7A2C] shrink-0" aria-hidden="true">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M12 3v18M6 9h12" />
+              </svg>
+            </span>
+            <h1 class="font-serif-title text-xl sm:text-2xl md:text-3xl font-bold tracking-tight text-ink">
+              2027年教会年历读经表
+            </h1>
+          </div>
+          <p class="mt-1 text-xs sm:text-sm text-muted pl-10">
+            点击任意经文即可跳转至香港圣经公会《和合本修订版 2010 简体版》
+          </p>
+        </div>
+
+        <!-- Quick Action Button -->
+        <div class="flex items-center gap-2 pl-10 md:pl-0">
+          <button
+            id="jumpUpcomingBtn"
+            type="button"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium bg-[#2C313A] text-[#FAF8F5] hover:bg-[#3E4552] active:scale-[0.98] transition shadow-sm"
+          >
+            <svg class="w-4 h-4 text-[#E3C565]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            跳至近期主日 (1月3日)
+          </button>
+        </div>
+      </div>
+
+      <!-- Search & Filters -->
+      <div class="mt-4 flex flex-col gap-3">
+        <!-- Search Input -->
+        <div class="relative">
+          <svg class="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8" />
+            <path stroke-linecap="round" d="M21 21l-4.35-4.35" />
+          </svg>
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="搜索日期（如 03-21）、节期（如 复活节）、书卷或经文（如 诗23、约翰）..."
+            class="w-full pl-10 pr-10 py-2.5 rounded-xl bg-white border border-[#E2DCD0] text-sm text-ink placeholder:text-slate-400 focus:outline-none focus:border-[#B49A67] focus:ring-2 focus:ring-[#B49A67]/15 transition"
+          />
+          <button
+            id="clearSearchBtn"
+            type="button"
+            aria-label="清除搜索"
+            class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-ink p-1"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Season Filter Tabs -->
+        <div id="seasonTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+          <!-- Populated dynamically by JS -->
+        </div>
+
+        <!-- Month Quick Jump Bar -->
+        <div id="monthJumpBar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-0.5">
+          <span class="text-[11px] font-medium text-muted shrink-0 mr-1">月份:</span>
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <!-- Liturgical Color Legend & Stats -->
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6 text-xs text-muted">
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-liturgicalGold"></span>金白 · 圣诞/主显/复活
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-liturgicalPurple"></span>紫色 · 大斋节/待降节
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-liturgicalRed"></span>深红 · 圣周/圣灵降临
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-liturgicalGreen"></span>常春藤绿 · 常年期
+        </span>
+      </div>
+      <div id="resultCount" class="font-medium text-ink/80"></div>
+    </div>
+
+    <!-- Cards Grid -->
+    <div id="cardsContainer" class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
+      <!-- Cards rendered here by JavaScript -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden text-center py-20 px-4">
+      <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-[#EFE9DD] text-[#9A7A2C] mb-4">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="11" cy="11" r="8" />
+          <path stroke-linecap="round" d="M21 21l-4.35-4.35" />
+        </svg>
+      </div>
+      <p class="font-serif-title text-lg text-ink">未找到匹配的读经记录</p>
+      <p class="mt-1 text-sm text-muted">请尝试更换关键词，或点击下方按钮重置筛选。</p>
+      <button
+        id="resetFiltersBtn"
+        type="button"
+        class="mt-4 px-4 py-2 rounded-full text-sm font-medium bg-white border border-[#DCD5C7] text-ink hover:bg-[#F3EFE9] transition"
+      >
+        重置所有筛选
+      </button>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-[#E7E2D8] mt-12 py-8 px-4 text-center text-xs text-muted">
+    <p class="font-serif-title text-sm text-ink/80 mb-1">2027年教会年历读经表（和合本修订版2010）</p>
+    <p>经文链接指向香港圣经公会官方平台 <a href="https://rcuv.hkbs.org.hk/" target="_blank" rel="noopener noreferrer" class="underline decoration-[#C59B27]/60 hover:text-ink">rcuv.hkbs.org.hk</a>（RCUV1s 简体版）</p>
+    <p class="mt-1 text-[11px] text-slate-400">已自动修正原数据日期笔误：2027-09-05、2027-09-26、2027-10-31</p>
+  </footer>
+
+  <!-- Toast Notice (no alert/confirm) -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-[#2C313A] text-[#FAF8F5] text-xs sm:text-sm shadow-lg opacity-0 pointer-events-none transition-all duration-300"
+  ></div>
+
+  <script>
+    // =========================================================================
+    // 1. USFM Book Code Mapping (Supports both Traditional & Simplified Chinese)
+    // =========================================================================
+    const BOOK_TO_USFM = {
+      // Old Testament
+      '创': 'GEN', '創': 'GEN',
+      '出': 'EXO',
+      '利': 'LEV',
+      '民': 'NUM',
+      '申': 'DEU',
+      '书': 'JOS', '書': 'JOS',
+      '士': 'JDG',
+      '得': 'RUT',
+      '撒上': '1SA', '撒下': '2SA',
+      '王上': '1KI', '王下': '2KI',
+      '代上': '1CH', '代下': '2CH',
+      '拉': 'EZR',
+      '尼': 'NEH',
+      '斯': 'EST',
+      '伯': 'JOB',
+      '诗': 'PSA', '詩': 'PSA',
+      '箴': 'PRO',
+      '传': 'ECC', '傳': 'ECC',
+      '歌': 'SNG',
+      '赛': 'ISA', '賽': 'ISA',
+      '耶': 'JER',
+      '哀': 'LAM',
+      '结': 'EZK', '結': 'EZK',
+      '但': 'DAN',
+      '何': 'HOS',
+      '珥': 'JOL',
+      '摩': 'AMO',
+      '俄': 'OBA',
+      '拿': 'JON',
+      '弥': 'MIC', '彌': 'MIC',
+      '鸿': 'NAM', '鴻': 'NAM',
+      '哈': 'HAB',
+      '番': 'ZEP',
+      '该': 'HAG', '該': 'HAG',
+      '亚': 'ZEC', '亞': 'ZEC',
+      '玛': 'MAL', '瑪': 'MAL',
+      // New Testament
+      '太': 'MAT',
+      '可': 'MRK',
+      '路': 'LUK',
+      '约': 'JHN', '約': 'JHN',
+      '徒': 'ACT',
+      '罗': 'ROM', '羅': 'ROM',
+      '林前': '1CO', '林后': '2CO', '林後': '2CO',
+      '加': 'GAL',
+      '弗': 'EPH',
+      '腓': 'PHP',
+      '西': 'COL',
+      '帖前': '1TH', '帖后': '2TH', '帖後': '2TH',
+      '提前': '1TI', '提后': '2TI', '提後': '2TI',
+      '多': 'TIT',
+      '门': 'PHM', '門': 'PHM',
+      '来': 'HEB', '來': 'HEB',
+      '雅': 'JAS',
+      '彼前': '1PE', '彼后': '2PE', '彼後': '2PE',
+      '约一': '1JN', '約一': '1JN',
+      '约二': '2JN', '約二': '2JN',
+      '约三': '3JN', '約三': '3JN',
+      '犹': 'JUD', '猶': 'JUD',
+      '启': 'REV', '啟': 'REV'
+    };
+
+    // Sort book keys by length descending so multi-char abbreviations match first (e.g., 约一 before 约)
+    const BOOK_KEYS_SORTED = Object.keys(BOOK_TO_USFM).sort((a, b) => b.length - a.length);
+
+    // Build HKBS RCUV1s URL
+    function buildRcuvUrl(usfmCode, chapter) {
+      return `https://rcuv.hkbs.org.hk/RCUV1s/${usfmCode}/${chapter}/`;
+    }
+
+    // Parse a single scripture reference token (e.g., "耶31：7-14", "詩29", "林後5：20b-6：10")
+    // Returns { text, usfm, chapter, url } or null
+    function parseScriptureToken(rawToken, fallbackUsfm = null) {
+      const cleaned = rawToken.trim().replace(/^[（(]|[）)]$/g, '').trim();
+      if (!cleaned) return null;
+
+      // Try matching explicit book name prefix
+      for (const book of BOOK_KEYS_SORTED) {
+        if (cleaned.startsWith(book)) {
+          const rest = cleaned.slice(book.length).trim();
+          const chapterMatch = rest.match(/^(\d+)/);
+          if (chapterMatch) {
+            const chapter = parseInt(chapterMatch[1], 10);
+            const usfm = BOOK_TO_USFM[book];
+            return {
+              text: rawToken.trim(),
+              usfm,
+              chapter,
+              url: buildRcuvUrl(usfm, chapter)
+            };
+          }
+        }
+      }
+
+      // Fallback: if no book name (e.g. "5：7-9" after "來4：14-16；" or "16：4b-15" after "約15：26-27;")
+      if (fallbackUsfm) {
+        const chapterMatch = cleaned.match(/^(\d+)/);
+        if (chapterMatch) {
+          const chapter = parseInt(chapterMatch[1], 10);
+          return {
+            text: rawToken.trim(),
+            usfm: fallbackUsfm,
+            chapter,
+            url: buildRcuvUrl(fallbackUsfm, chapter)
+          };
+        }
+      }
+
+      return null;
+    }
+
+    // Parse a reading slot string which may contain "或" or semicolon-separated cross-chapter parts
+    function parseReadingSlot(slotText) {
+      if (!slotText) return [];
+      const tokens = [];
+      // Split by "或" first while keeping track of alternatives
+      const orParts = slotText.split(/\s*或\s*/);
+      let lastUsfm = null;
+
+      orParts.forEach((orPart, orIndex) => {
+        if (orIndex > 0) {
+          tokens.push({ type: 'separator', text: '或' });
+        }
+        // Split by Chinese or English semicolon for distinct chapter ranges
+        const semiParts = orPart.split(/[；;]/);
+        semiParts.forEach((sp, spIndex) => {
+          const trimmed = sp.trim();
+          if (!trimmed) return;
+          if (spIndex > 0) {
+            tokens.push({ type: 'semi', text: '；' });
+          }
+          const parsed = parseScriptureToken(trimmed, spIndex > 0 ? lastUsfm : null);
+          if (parsed) {
+            lastUsfm = parsed.usfm;
+            tokens.push({ type: 'link', ...parsed });
+          } else {
+            tokens.push({ type: 'text', text: trimmed });
+          }
+        });
+      });
+
+      return tokens;
+    }
+
+    // =========================================================================
+    // 2. Liturgical Theme & Season Definitions
+    // =========================================================================
+    const SEASONS = [
+      { id: 'all', label: '全部' },
+      { id: 'christmas_epiphany', label: '圣诞与主显' },
+      { id: 'lent_holyweek', label: '大斋节与圣周' },
+      { id: 'easter', label: '复活节' },
+      { id: 'pentecost_ordinary', label: '圣灵降临与常年期' },
+      { id: 'advent_christmas', label: '待降节与圣诞' },
+    ];
+
+    const LITURGICAL_STYLES = {
+      gold: {
+        name: '金白',
+        bar: 'bg-liturgicalGold',
+        badge: 'bg-liturgicalGoldBg text-[#8E6F1A] border-[#E8D59C]',
+        btnHover: 'hover:border-liturgicalGold hover:bg-liturgicalGoldBg hover:text-[#7A5D12]',
+        accentText: 'text-[#8E6F1A]'
+      },
+      purple: {
+        name: '紫色',
+        bar: 'bg-liturgicalPurple',
+        badge: 'bg-liturgicalPurpleBg text-liturgicalPurple border-[#DECBE6]',
+        btnHover: 'hover:border-liturgicalPurple hover:bg-liturgicalPurpleBg hover:text-[#552F63]',
+        accentText: 'text-liturgicalPurple'
+      },
+      red: {
+        name: '深红',
+        bar: 'bg-liturgicalRed',
+        badge: 'bg-liturgicalRedBg text-liturgicalRed border-[#EAC8C9]',
+        btnHover: 'hover:border-liturgicalRed hover:bg-liturgicalRedBg hover:text-[#7D1E1F]',
+        accentText: 'text-liturgicalRed'
+      },
+      green: {
+        name: '常春藤绿',
+        bar: 'bg-liturgicalGreen',
+        badge: 'bg-liturgicalGreenBg text-liturgicalGreen border-[#C5DDD1]',
+        btnHover: 'hover:border-liturgicalGreen hover:bg-liturgicalGreenBg hover:text-[#21523A]',
+        accentText: 'text-liturgicalGreen'
+      }
+    };
+
+    // =========================================================================
+    // 3. Complete 2027 Lectionary Data (Corrected dates: 09-05, 09-26, 10-31)
+    // =========================================================================
+    const LECTIONARY_DATA = [
+      {
+        date: '2027-01-03', title: '聖誕節後第2主日', season: 'christmas_epiphany', color: 'gold',
+        readings: [
+          { label: '旧约', text: '耶31：7-14' },
+          { label: '诗篇', text: '詩147：12-20' },
+          { label: '书信', text: '弗1：3-14' },
+          { label: '福音', text: '約1：（1-9），10-18' }
+        ]
+      },
+      {
+        date: '2027-01-06', title: '主顯節', season: 'christmas_epiphany', color: 'gold',
+        readings: [
+          { label: '旧约', text: '賽60：1-6' },
+          { label: '诗篇', text: '詩72：1-7，10-14' },
+          { label: '书信', text: '弗3：1-12' },
+          { label: '福音', text: '太2：1-12' }
+        ]
+      },
+      {
+        date: '2027-01-10', title: '主顯節後第1主日 (主受洗主日)', season: 'christmas_epiphany', color: 'gold',
+        readings: [
+          { label: '旧约', text: '創1：1-5' },
+          { label: '诗篇', text: '詩29' },
+          { label: '书信', text: '徒19：1-7' },
+          { label: '福音', text: '可1：4-11' }
+        ]
+      },
+      {
+        date: '2027-01-17', title: '主顯節後第2主日', season: 'christmas_epiphany', color: 'gold',
+        readings: [
+          { label: '旧约', text: '撒上3：1-10，（11-20）' },
+          { label: '诗篇', text: '詩139：1-6，13-18' },
+          { label: '书信', text: '林前6：12-20' },
+          { label: '福音', text: '約1：43-51' }
+        ]
+      },
+      {
+        date: '2027-01-24', title: '主顯節後第3主日', season: 'christmas_epiphany', color: 'gold',
+        readings: [
+          { label: '旧约', text: '拿3：1-5，10' },
+          { label: '诗篇', text: '詩62：5-12' },
+          { label: '书信', text: '林前7：29-31' },
+          { label: '福音', text: '可1：14-20' }
+        ]
+      },
+      {
+        date: '2027-01-31', title: '主顯節後第4主日', season: 'christmas_epiphany', color: 'gold',
+        readings: [
+          { label: '旧约', text: '申18：15-20' },
+          { label: '诗篇', text: '詩111' },
+          { label: '书信', text: '林前8：1-13' },
+          { label: '福音', text: '可1：21-28' }
+        ]
+      },
+      {
+        date: '2027-02-07', title: '主顯節後第5主日 (變貌主日)', season: 'christmas_epiphany', color: 'gold',
+        readings: [
+          { label: '旧约', text: '王下2：1-12' },
+          { label: '诗篇', text: '詩50：1-6' },
+          { label: '书信', text: '林後4：3-6' },
+          { label: '福音', text: '可9：2-9' }
+        ]
+      },
+      {
+        date: '2027-02-10', title: '聖灰週三', season: 'lent_holyweek', color: 'purple',
+        readings: [
+          { label: '旧约', text: '珥2：1-2、12-17 或 賽58：1-12' },
+          { label: '诗篇', text: '詩51：1-17' },
+          { label: '书信', text: '林後5：20b-6：10' },
+          { label: '福音', text: '太6：1-6，16-21' }
+        ]
+      },
+      {
+        date: '2027-02-14', title: '大齋節第1主日', season: 'lent_holyweek', color: 'purple',
+        readings: [
+          { label: '旧约', text: '創9：8-17' },
+          { label: '诗篇', text: '詩25：1-10' },
+          { label: '书信', text: '彼前3：18-22' },
+          { label: '福音', text: '可1：9-15' }
+        ]
+      },
+      {
+        date: '2027-02-21', title: '大齋節第2主日', season: 'lent_holyweek', color: 'purple',
+        readings: [
+          { label: '旧约', text: '創17：1-7，15-16' },
+          { label: '诗篇', text: '詩22：23-31' },
+          { label: '书信', text: '羅4：13-25' },
+          { label: '福音', text: '可8：31-38 或 可9：2-9' }
+        ]
+      },
+      {
+        date: '2027-02-28', title: '大齋節第3主日', season: 'lent_holyweek', color: 'purple',
+        readings: [
+          { label: '旧约', text: '出20：1-7' },
+          { label: '诗篇', text: '詩19' },
+          { label: '书信', text: '林前1：18-25' },
+          { label: '福音', text: '約2：13-22' }
+        ]
+      },
+      {
+        date: '2027-03-07', title: '大齋節第4主日', season: 'lent_holyweek', color: 'purple',
+        readings: [
+          { label: '旧约', text: '民21：4-9' },
+          { label: '诗篇', text: '詩107：1-3，17-22' },
+          { label: '书信', text: '弗2：1-10' },
+          { label: '福音', text: '約3：14-21' }
+        ]
+      },
+      {
+        date: '2027-03-14', title: '大齋節第5主日', season: 'lent_holyweek', color: 'purple',
+        readings: [
+          { label: '旧约', text: '耶31：31-34' },
+          { label: '诗篇', text: '詩51：1-12 或 詩119：9-16' },
+          { label: '书信', text: '來5：5-10' },
+          { label: '福音', text: '約12：20-33' }
+        ]
+      },
+      {
+        date: '2027-03-21', title: '棕樹主日 / 受難主日', season: 'lent_holyweek', color: 'red',
+        readings: [
+          { label: '棕树主日', text: '詩118：1-2，19-29；可11：1-11 或 約12：12-16' },
+          { label: '受难·旧约', text: '賽50：4-9a' },
+          { label: '受难·诗篇', text: '詩31：9-16' },
+          { label: '受难·书信', text: '腓2：5-11' },
+          { label: '受难·福音', text: '可14：1-15：47 或 可15：1-39，（40-47）' }
+        ]
+      },
+      {
+        date: '2027-03-22', title: '聖週禮拜一', season: 'lent_holyweek', color: 'red',
+        readings: [
+          { label: '旧约', text: '賽42：1-9' },
+          { label: '诗篇', text: '詩36：5-11' },
+          { label: '书信', text: '來9：11-15' },
+          { label: '福音', text: '約12：1-11' }
+        ]
+      },
+      {
+        date: '2027-03-23', title: '聖週禮拜二', season: 'lent_holyweek', color: 'red',
+        readings: [
+          { label: '旧约', text: '賽49：1-7' },
+          { label: '诗篇', text: '詩71：1-14' },
+          { label: '书信', text: '林前1：18-31' },
+          { label: '福音', text: '約12：20-36' }
+        ]
+      },
+      {
+        date: '2027-03-24', title: '聖週禮拜三', season: 'lent_holyweek', color: 'red',
+        readings: [
+          { label: '旧约', text: '賽50：4-9a' },
+          { label: '诗篇', text: '詩70' },
+          { label: '书信', text: '來12：1-3' },
+          { label: '福音', text: '約13：21-32' }
+        ]
+      },
+      {
+        date: '2027-03-25', title: '聖週禮拜四', season: 'lent_holyweek', color: 'red',
+        readings: [
+          { label: '旧约', text: '出12：1-4，（5-10），11-14' },
+          { label: '诗篇', text: '詩116：1-2，12-19' },
+          { label: '书信', text: '林前11：23-26' },
+          { label: '福音', text: '約13：1-17，31b-35' }
+        ]
+      },
+      {
+        date: '2027-03-26', title: '受難日', season: 'lent_holyweek', color: 'red',
+        readings: [
+          { label: '旧约', text: '賽52：13-53：12' },
+          { label: '诗篇', text: '詩22' },
+          { label: '书信', text: '來10：16-25 或 來4：14-16；5：7-9' },
+          { label: '福音', text: '約18：1-19：42' }
+        ]
+      },
+      {
+        date: '2027-03-27', title: '聖週禮拜六', season: 'lent_holyweek', color: 'red',
+        readings: [
+          { label: '旧约', text: '伯14：1-14 或 哀3：1-9，19-24' },
+          { label: '诗篇', text: '詩31：1-4，15-16' },
+          { label: '书信', text: '彼前4：1-8' },
+          { label: '福音', text: '太27：57-66 或 約19：38-42' }
+        ]
+      },
+      {
+        date: '2027-03-28', title: '主復活主日', season: 'easter', color: 'gold',
+        readings: [
+          { label: '旧约', text: '伯14：1-14 或 哀3：1-9，19-24' },
+          { label: '诗篇', text: '詩31：1-4，15-16' },
+          { label: '书信', text: '彼前4：1-8' },
+          { label: '福音', text: '太27：57-66 或 約19：38-42' }
+        ]
+      },
+      {
+        date: '2027-04-04', title: '復活節第2主日', season: 'easter', color: 'gold',
+        readings: [
+          { label: '使徒行传', text: '徒4：32-35' },
+          { label: '诗篇', text: '詩133' },
+          { label: '书信', text: '約一1：1-2：2' },
+          { label: '福音', text: '約20：19-31' }
+        ]
+      },
+      {
+        date: '2027-04-11', title: '復活節第3主日', season: 'easter', color: 'gold',
+        readings: [
+          { label: '使徒行传', text: '徒3：12-19' },
+          { label: '诗篇', text: '詩4' },
+          { label: '书信', text: '約一3：1-7' },
+          { label: '福音', text: '路24：36b-48' }
+        ]
+      },
+      {
+        date: '2027-04-18', title: '復活節第4主日', season: 'easter', color: 'gold',
+        readings: [
+          { label: '使徒行传', text: '徒4：5-12' },
+          { label: '诗篇', text: '詩23' },
+          { label: '书信', text: '約一3：16-24' },
+          { label: '福音', text: '約10：11-18' }
+        ]
+      },
+      {
+        date: '2027-04-25', title: '復活節第5主日', season: 'easter', color: 'gold',
+        readings: [
+          { label: '使徒行传', text: '徒8：26-40' },
+          { label: '诗篇', text: '詩22：25-31' },
+          { label: '书信', text: '約一4：7-21' },
+          { label: '福音', text: '約15：1-8' }
+        ]
+      },
+      {
+        date: '2027-05-02', title: '復活節第6主日', season: 'easter', color: 'gold',
+        readings: [
+          { label: '使徒行传', text: '徒10：44-48' },
+          { label: '诗篇', text: '詩98' },
+          { label: '书信', text: '約一5：1-6' },
+          { label: '福音', text: '約15：9-17' }
+        ]
+      },
+      {
+        date: '2027-05-09', title: '復活節第7主日', season: 'easter', color: 'gold',
+        readings: [
+          { label: '使徒行传', text: '徒1：15-17，21-26' },
+          { label: '诗篇', text: '詩1' },
+          { label: '书信', text: '約一5：9-13' },
+          { label: '福音', text: '約17：6-19' }
+        ]
+      },
+      {
+        date: '2027-05-16', title: '聖靈降臨節', season: 'pentecost_ordinary', color: 'red',
+        readings: [
+          { label: '第一经课', text: '徒2：1-21 或 結37：1-14' },
+          { label: '诗篇', text: '詩104：24-34，35b' },
+          { label: '书信', text: '羅8：22-27 或 徒2：1-21' },
+          { label: '福音', text: '約15：26-27;16：4b-15' }
+        ]
+      },
+      {
+        date: '2027-05-23', title: '聖靈降臨節後第1主日 (三一主日)', season: 'pentecost_ordinary', color: 'gold',
+        readings: [
+          { label: '旧约/诗篇', text: '賽6：1-8 或 詩29' },
+          { label: '书信', text: '羅8：12-17' },
+          { label: '福音', text: '約3：1-17' }
+        ]
+      },
+      {
+        date: '2027-05-30', title: '聖靈降臨節後第2主日', season: 'pentecost_ordinary', color: 'green',
+        readings: [
+          { label: '旧约', text: '撒上3：1-10，（11-20）' },
+          { label: '诗篇', text: '詩139：1-6，13-18' },
+          { label: '书信', text: '林後4：5-12' },
+          { label: '福音', text: '可2：23-3：6' }
+        ]
+      },
+      {
+        date: '2027-06-06', title: '聖靈降臨節後第3主日', season: 'pentecost_ordinary', color: 'green',
+        readings: [
+          { label: '旧约', text: '撒上8：4-11，（12-15），16-20，（11：14-15）' },
+          { label: '诗篇', text: '詩138' },
+          { label: '书信', text: '林後4：13-5：1' },
+          { label: '福音', text: '可3：30-35' }
+        ]
+      },
+      {
+        date: '2027-06-13', title: '聖靈降臨節後第4主日', season: 'pentecost_ordinary', color: 'green',
+        readings: [
+          { label: '旧约', text: '撒上15：34-16：13' },
+          { label: '诗篇', text: '詩20' },
+          { label: '书信', text: '林後5：6-10，（11-13），14-17' },
+          { label: '福音', text: '可4：26-34' }
+        ]
+      },
+      {
+        date: '2027-06-20', title: '聖靈降臨節後第5主日', season: 'pentecost_ordinary', color: 'green',
+        readings: [
+          { label: '旧约', text: '撒上17：（1a，4-11，19-23），32-49 或 撒上17：57-18：5' },
+          { label: '诗篇', text: '詩9：9-20 或 詩133' },
+          { label: '书信', text: '林後6：1-13' },
+          { label: '福音', text: '可4：35-41' }
+        ]
+      },
+      {
+        date: '2027-06-27', title: '聖靈降臨節後第6主日', season: 'pentecost_ordinary', color: 'green',
+        readings: [
+          { label: '旧约', text: '撒下1：1，17-27' },
+          { label: '诗篇', text: '詩130' },
+          { label: '书信', text: '林後8：7-15' },
+          { label: '福音', text: '可5：21-43' }
+        ]
+      },
+      {
+        date: '2027-07-04', title: '聖靈降臨節後第7主日', season: 'pentecost_ordinary', color: 'green',
+        readings: [
+          { label: '旧约', text: '撒下5：1-5，9-10' },
+          { label: '诗篇', text: '詩48' },
+          { label: '书信', text: '林後12：2-10' },
+          { label: '福音', text: '可6：1-13' }
+        ]
+      },
+      {
+        date: '2027-07-11', title: '聖靈降臨節後第8主日', season: 'pentecost_ordinary', color: 'green',
+        readings: [
+          { label: '旧约', text: '撒下6：1-5，12b-19' },
+          { label: '诗篇', text: '詩24' },
+          { label: '书信', text: '弗1：3-14' },
+          { label: '福音', text: '可6：14-29' }
+        ]
+      },
+      {
+        date: '2027-07-18', title: '聖靈降臨節後第9主日', season: 'pentecost_ordinary', color: 'green',
+        readings: [
+          { label: '旧约', text: '撒下7：1-14a' },
+          { label: '诗篇', text: '詩89：20-37' },
+          { label: '书信', text: '弗2：11-22' },
+          { label: '福音', text: '可6：30-34，53-56' }
+        ]
+      },
+      {
+        date: '2027-07-25', title: '聖靈降臨節後第10主日', season: 'pentecost_ordinary', color: 'green',
+        readings: [
+          { label: '旧约', text: '撒下11：1-15' },
+          { label: '诗篇', text: '詩14' },
+          { label: '书信', text: '弗3：14-21' },
+          { label: '福音', text: '約6：1-21' }
+        ]
+      },
+      {
+        date: '2027-08-01', title: '聖靈降臨節後第11主日', season: 'pentecost_ordinary', color: 'green',
+        readings: [
+          { label: '旧约', text: '撒下11：26-12：13a' },
+          { label: '诗篇', text: '詩51：1-12' },
+          { label: '书信', text: '弗4：1-16' },
+          { label: '福音', text: '約6：24-35' }
+        ]
+      },
+      {
+        date: '2027-08-08', title: '聖靈降臨節後第12主日', season: 'pentecost_ordinary', color: 'green',
+        readings: [
+          { label: '旧约', text: '撒下18:5-9，15，31-33' },
+          { label: '诗篇', text: '詩130' },
+          { label: '书信', text: '弗4：25-5：2' },
+          { label: '福音', text: '約6：35，41-51' }
+        ]
+      },
+      {
+        date: '2027-08-15', title: '聖靈降臨節後第13主日', season: 'pentecost_ordinary', color: 'green',
+        readings: [
+          { label: '旧约', text: '王上2：10-12，3：3-14' },
+          { label: '诗篇', text: '詩111' },
+          { label: '书信', text: '弗5：15-20' },
+          { label: '福音', text: '約6：51-58' }
+        ]
+      },
+      {
+        date: '2027-08-22', title: '聖靈降臨節後第14主日', season: 'pentecost_ordinary', color: 'green',
+        readings: [
+          { label: '旧约', text: '王上8：（1，6，10-11），22-30，41-43' },
+          { label: '诗篇', text: '詩84' },
+          { label: '书信', text: '弗6：10-20' },
+          { label: '福音', text: '約6：56-69' }
+        ]
+      },
+      {
+        date: '2027-08-29', title: '聖靈降臨節後第15主日', season: 'pentecost_ordinary', color: 'green',
+        readings: [
+          { label: '旧约', text: '歌2：8-13' },
+          { label: '诗篇', text: '詩45：1-2，6-9' },
+          { label: '书信', text: '雅1：17-27' },
+          { label: '福音', text: '可7：1-8，14-15，21-23' }
+        ]
+      },
+      {
+        date: '2027-09-05', title: '聖靈降臨節後第16主日', season: 'pentecost_ordinary', color: 'green',
+        readings: [
+          { label: '旧约', text: '箴22：1-2，8-9，22-23' },
+          { label: '诗篇', text: '詩125' },
+          { label: '书信', text: '雅2：1-10，（11-13），14-17' },
+          { label: '福音', text: '可7：24-37' }
+        ]
+      },
+      {
+        date: '2027-09-12', title: '聖靈降臨節後第17主日', season: 'pentecost_ordinary', color: 'green',
+        readings: [
+          { label: '旧约', text: '箴1：20-33' },
+          { label: '诗篇', text: '詩19' },
+          { label: '书信', text: '雅3：1-12' },
+          { label: '福音', text: '可8：7-38' }
+        ]
+      },
+      {
+        date: '2027-09-19', title: '聖靈降臨節後第18主日', season: 'pentecost_ordinary', color: 'green',
+        readings: [
+          { label: '旧约', text: '箴31：10-31' },
+          { label: '诗篇', text: '詩1' },
+          { label: '书信', text: '雅3：13-4：3，7-8a' },
+          { label: '福音', text: '可9：30-37' }
+        ]
+      },
+      {
+        date: '2027-09-26', title: '聖靈降臨節後第19主日', season: 'pentecost_ordinary', color: 'green',
+        readings: [
+          { label: '旧约', text: '斯7：1-6，9-10，9：20-22' },
+          { label: '诗篇', text: '詩124' },
+          { label: '书信', text: '雅5：13-20' },
+          { label: '福音', text: '可9：38-50' }
+        ]
+      },
+      {
+        date: '2027-10-03', title: '聖靈降臨節後第20主日', season: 'pentecost_ordinary', color: 'green',
+        readings: [
+          { label: '旧约', text: '伯1：1，2：1-10' },
+          { label: '诗篇', text: '詩26' },
+          { label: '书信', text: '來1：1-4，2：5-12' },
+          { label: '福音', text: '可10：2-16' }
+        ]
+      },
+      {
+        date: '2027-10-10', title: '聖靈降臨節後第21主日', season: 'pentecost_ordinary', color: 'green',
+        readings: [
+          { label: '旧约', text: '伯23：1-9，16-17' },
+          { label: '诗篇', text: '詩22：1-15' },
+          { label: '书信', text: '來4：12-16' },
+          { label: '福音', text: '可10：17-31' }
+        ]
+      },
+      {
+        date: '2027-10-17', title: '聖靈降臨節後第22主日', season: 'pentecost_ordinary', color: 'green',
+        readings: [
+          { label: '旧约', text: '伯38：1-7，（34-41）' },
+          { label: '诗篇', text: '詩104：1-9，24，35c' },
+          { label: '书信', text: '來5：1-10' },
+          { label: '福音', text: '可10：35-45' }
+        ]
+      },
+      {
+        date: '2027-10-24', title: '聖靈降臨節後第23主日', season: 'pentecost_ordinary', color: 'green',
+        readings: [
+          { label: '旧约', text: '伯42：1-6，10-17' },
+          { label: '诗篇', text: '詩34：1-8，（19-22）' },
+          { label: '书信', text: '來7：23-28' },
+          { label: '福音', text: '可10：46-52' }
+        ]
+      },
+      {
+        date: '2027-10-31', title: '聖靈降臨節後第24主日', season: 'pentecost_ordinary', color: 'green',
+        readings: [
+          { label: '旧约', text: '得1：1-18' },
+          { label: '诗篇', text: '詩146' },
+          { label: '书信', text: '來9：11-14' },
+          { label: '福音', text: '可12：28-34' }
+        ]
+      },
+      {
+        date: '2027-11-07', title: '聖靈降臨節後第25主日/聖徒主日', season: 'pentecost_ordinary', color: 'green',
+        readings: [
+          { label: '旧约', text: '得3：1-5，4：13-17' },
+          { label: '诗篇', text: '詩127' },
+          { label: '书信', text: '來9：24-28' },
+          { label: '福音', text: '可12：38-44' }
+        ]
+      },
+      {
+        date: '2027-11-14', title: '聖靈降臨節後第26主日', season: 'pentecost_ordinary', color: 'green',
+        readings: [
+          { label: '旧约', text: '撒上1：4-20' },
+          { label: '诗篇/诗歌', text: '撒上2：1-10' },
+          { label: '书信', text: '來10：11-14，（15-18），19-25' },
+          { label: '福音', text: '可13：1-8' }
+        ]
+      },
+      {
+        date: '2027-11-21', title: '聖靈降臨節後第27主日/基督君王主日', season: 'pentecost_ordinary', color: 'gold',
+        readings: [
+          { label: '旧约', text: '撒下23：1-7' },
+          { label: '诗篇', text: '詩132：1-12，（13-18）' },
+          { label: '书信', text: '啟1：4b-8' },
+          { label: '福音', text: '約18：33-37' }
+        ]
+      },
+      {
+        date: '2027-11-28', title: '待降節第1主日', season: 'advent_christmas', color: 'purple',
+        readings: [
+          { label: '旧约', text: '耶33：14-16' },
+          { label: '诗篇', text: '詩25：1-10' },
+          { label: '书信', text: '帖前3：9-13' },
+          { label: '福音', text: '路21：25-36' }
+        ]
+      },
+      {
+        date: '2027-12-05', title: '待降節第2主日', season: 'advent_christmas', color: 'purple',
+        readings: [
+          { label: '旧约', text: '瑪3：1-4' },
+          { label: '诗歌', text: '路1：68-79' },
+          { label: '书信', text: '腓1：3-11' },
+          { label: '福音', text: '路3：1-6' }
+        ]
+      },
+      {
+        date: '2027-12-12', title: '待降節第3主日', season: 'advent_christmas', color: 'purple',
+        readings: [
+          { label: '旧约', text: '番3：14-20' },
+          { label: '诗歌', text: '賽12：2-6' },
+          { label: '书信', text: '腓4：4-7' },
+          { label: '福音', text: '路3：7-18' }
+        ]
+      },
+      {
+        date: '2027-12-19', title: '待降節第4主日', season: 'advent_christmas', color: 'purple',
+        readings: [
+          { label: '旧约', text: '彌5：2-5a' },
+          { label: '诗篇', text: '詩80：1-7' },
+          { label: '书信', text: '來10：5-10' },
+          { label: '福音', text: '路1：39-45，（46-55）' }
+        ]
+      },
+      {
+        date: '2027-12-24&25', title: '聖誕夜及救主聖誕日', season: 'advent_christmas', color: 'gold',
+        readings: [
+          { label: '第一组经文', text: '賽9：2-7；詩96；多2：11-14；路2：1-14，（15-20）' },
+          { label: '第二组经文', text: '賽62：6-12；詩97；多3：4-7；路2：（1-7），8-20' },
+          { label: '第三组经文', text: '賽52：7-10；詩98；來1：1-4，（5-12）；約1：1-14' }
+        ]
+      },
+      {
+        date: '2027-12-26', title: '聖誕節後第1主日', season: 'advent_christmas', color: 'gold',
+        readings: [
+          { label: '旧约', text: '撒上2：18-20，26' },
+          { label: '诗篇', text: '詩148' },
+          { label: '书信', text: '西3：12-17' },
+          { label: '福音', text: '路2：41-52' }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 4. Helper Functions (Weekday, Upcoming Sunday, Toast)
+    // =========================================================================
+    const UPCOMING_DATE = '2027-01-03'; // Today is 2027-01-01, next Sunday is 2027-01-03
+    const WEEKDAYS = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+
+    function getWeekdayLabel(dateStr) {
+      if (dateStr.includes('&')) return '周五/六';
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      return WEEKDAYS[dt.getDay()] || '';
+    }
+
+    function getMonthNumber(dateStr) {
+      return parseInt(dateStr.split('-')[1], 10);
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('opacity-0', 'pointer-events-none');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'pointer-events-none');
+      }, 2200);
+    }
+
+    // =========================================================================
+    // 5. State & UI Rendering
+    // =========================================================================
+    let activeSeason = 'all';
+    let searchQuery = '';
+
+    const seasonTabsEl = document.getElementById('seasonTabs');
+    const monthJumpBarEl = document.getElementById('monthJumpBar');
+    const cardsContainerEl = document.getElementById('cardsContainer');
+    const emptyStateEl = document.getElementById('emptyState');
+    const resultCountEl = document.getElementById('resultCount');
+    const searchInputEl = document.getElementById('searchInput');
+    const clearSearchBtnEl = document.getElementById('clearSearchBtn');
+
+    function renderSeasonTabs() {
+      seasonTabsEl.innerHTML = SEASONS.map(s => {
+        const isActive = activeSeason === s.id;
+        return `
+          <button
+            type="button"
+            data-season="${s.id}"
+            class="season-tab shrink-0 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition border ${
+              isActive
+                ? 'bg-[#2C313A] text-[#FAF8F5] border-[#2C313A] shadow-sm'
+                : 'bg-white text-muted border-[#E2DCD0] hover:text-ink hover:border-[#C7BFA9]'
+            }"
+          >
+            ${s.label}
+          </button>
+        `;
+      }).join('');
+
+      seasonTabsEl.querySelectorAll('.season-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeSeason = btn.dataset.season;
+          renderSeasonTabs();
+          renderCards();
+        });
+      });
+    }
+
+    function renderMonthJumpBar() {
+      const monthsHtml = Array.from({ length: 12 }, (_, i) => {
+        const m = i + 1;
+        return `
+          <button
+            type="button"
+            data-month="${m}"
+            class="month-btn shrink-0 px-2.5 py-1 rounded-lg text-xs font-medium bg-[#F3EFE9] text-ink/80 hover:bg-[#E7E0D3] hover:text-ink transition"
+          >
+            ${m}月
+          </button>
+        `;
+      }).join('');
+      monthJumpBarEl.insertAdjacentHTML('beforeend', monthsHtml);
+
+      monthJumpBarEl.querySelectorAll('.month-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const month = parseInt(btn.dataset.month, 10);
+          // Ensure the target month is visible if filtered out
+          const existing = cardsContainerEl.querySelector(`[data-month="${month}"]`);
+          if (!existing) {
+            activeSeason = 'all';
+            searchQuery = '';
+            searchInputEl.value = '';
+            clearSearchBtnEl.classList.add('hidden');
+            renderSeasonTabs();
+            renderCards();
+          }
+          setTimeout(() => {
+            const target = cardsContainerEl.querySelector(`[data-month="${month}"]`);
+            if (target) {
+              const offset = target.getBoundingClientRect().top + window.scrollY - 190;
+              window.scrollTo({ top: Math.max(0, offset), behavior: 'smooth' });
+              showToast(`已跳转至 2027年 ${month}月`);
+            }
+          }, 30);
+        });
+      });
+    }
+
+    function createReadingRowHtml(reading, styleObj) {
+      const tokens = parseReadingSlot(reading.text);
+      const buttonsHtml = tokens.map(tok => {
+        if (tok.type === 'separator') {
+          return `<span class="text-[11px] text-muted px-0.5 self-center">或</span>`;
+        }
+        if (tok.type === 'semi') {
+          return `<span class="text-[11px] text-muted/70 self-center">;</span>`;
+        }
+        if (tok.type === 'link') {
+          return `
+            <a
+              href="${tok.url}"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="前往和合本修订版 2010 简体版：${tok.url}"
+              class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs sm:text-[13px] font-medium bg-[#FAF8F5] text-ink border border-[#E4DEC9] transition ${styleObj.btnHover}"
+            >
+              <span>${tok.text}</span>
+              <svg class="w-3 h-3 opacity-50 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+            </a>
+          `;
+        }
+        return `<span class="text-xs text-muted self-center">${tok.text}</span>`;
+      }).join('');
+
+      return `
+        <div class="flex flex-col sm:flex-row sm:items-baseline gap-1.5 sm:gap-2.5 py-1.5 border-b border-dashed border-[#EFEAE0] last:border-b-0">
+          <span class="text-[11px] font-medium text-muted w-20 shrink-0 tracking-wide">${reading.label}</span>
+          <div class="flex flex-wrap items-center gap-1.5 flex-1">
+            ${buttonsHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCards() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = LECTIONARY_DATA.filter(item => {
+        if (activeSeason !== 'all' && item.season !== activeSeason) return false;
+        if (!q) return true;
+        const haystack = [
+          item.date,
+          item.title,
+          ...item.readings.map(r => `${r.label} ${r.text}`)
+        ].join(' ').toLowerCase();
+        return haystack.includes(q);
+      });
+
+      resultCountEl.textContent = `共 ${filtered.length} 个主日/节期`;
+
+      if (filtered.length === 0) {
+        cardsContainerEl.innerHTML = '';
+        emptyStateEl.classList.remove('hidden');
+        return;
+      }
+
+      emptyStateEl.classList.add('hidden');
+
+      cardsContainerEl.innerHTML = filtered.map(item => {
+        const styleObj = LITURGICAL_STYLES[item.color] || LITURGICAL_STYLES.green;
+        const isUpcoming = item.date === UPCOMING_DATE;
+        const month = getMonthNumber(item.date);
+        const weekday = getWeekdayLabel(item.date);
+
+        return `
+          <article
+            id="date-${item.date}"
+            data-month="${month}"
+            class="lectionary-card relative overflow-hidden rounded-2xl bg-white border ${
+              isUpcoming ? 'border-[#C59B27] upcoming-ring' : 'border-[#E7E2D8]'
+            } shadow-[0_2px_10px_-4px_rgba(44,49,58,0.05)]"
+          >
+            <!-- Liturgical Color Left Bar -->
+            <div class="absolute left-0 top-0 bottom-0 w-1.5 ${styleObj.bar}"></div>
+
+            <div class="pl-5 pr-4 sm:pr-5 py-4 sm:py-5">
+              <!-- Card Header -->
+              <div class="flex flex-wrap items-start justify-between gap-2 mb-3">
+                <div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <time class="text-xs sm:text-sm font-semibold tracking-wide text-ink/90">${item.date}</time>
+                    <span class="text-[11px] px-1.5 py-0.5 rounded bg-[#F3EFE9] text-muted">${weekday}</span>
+                    ${isUpcoming ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#FDF3D1] text-[#8A690E] border border-[#E6C96E]">近期主日</span>` : ''}
+                  </div>
+                  <h2 class="font-serif-title text-base sm:text-lg font-semibold text-ink mt-1.5 leading-snug">
+                    ${item.title}
+                  </h2>
+                </div>
+                <span class="shrink-0 text-[11px] font-medium px-2.5 py-0.5 rounded-full border ${styleObj.badge}">
+                  ${styleObj.name}
+                </span>
+              </div>
+
+              <!-- Scripture Readings -->
+              <div class="mt-2">
+                ${item.readings.map(r => createReadingRowHtml(r, styleObj)).join('')}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 6. Event Listeners & Initialization
+    // =========================================================================
+    searchInputEl.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      clearSearchBtnEl.classList.toggle('hidden', !searchQuery);
+      renderCards();
+    });
+
+    clearSearchBtnEl.addEventListener('click', () => {
+      searchQuery = '';
+      searchInputEl.value = '';
+      clearSearchBtnEl.classList.add('hidden');
+      renderCards();
+      searchInputEl.focus();
+    });
+
+    document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+      activeSeason = 'all';
+      searchQuery = '';
+      searchInputEl.value = '';
+      clearSearchBtnEl.classList.add('hidden');
+      renderSeasonTabs();
+      renderCards();
+    });
+
+    document.getElementById('jumpUpcomingBtn').addEventListener('click', () => {
+      activeSeason = 'all';
+      searchQuery = '';
+      searchInputEl.value = '';
+      clearSearchBtnEl.classList.add('hidden');
+      renderSeasonTabs();
+      renderCards();
+      setTimeout(() => {
+        const el = document.getElementById(`date-${UPCOMING_DATE}`);
+        if (el) {
+          const offset = el.getBoundingClientRect().top + window.scrollY - 190;
+          window.scrollTo({ top: Math.max(0, offset), behavior: 'smooth' });
+          showToast('已定位到近期主日：2027-01-03');
+        }
+      }, 40);
+    });
+
+    // Initial render
+    renderSeasonTabs();
+    renderMonthJumpBar();
+    renderCards();
+  </script>
+</body>
+</html>
